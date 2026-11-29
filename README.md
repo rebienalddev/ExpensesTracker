@@ -12,8 +12,8 @@ src/model/Expense.java
 - All data (id, title, category, amount, date, notes) are set to private.
 - Public getters and setters allow safe access and changes to the data.
 
-2. Abstraction and Single Responsibility
-
+2. Abstraction
+   
 src/model/ExpenseManager.java
 - Handles expense calculations, record updates, and CSV file storage separately from the GUI.
 - Returns copied lists to protect the original stored data.
