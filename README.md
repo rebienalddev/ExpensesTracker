@@ -121,7 +121,6 @@ The GUI has three main sections:
 ### 4. src/Main.java
 
 Role: Entry Point
-
 - Starts the Java application.
 - Sets font smoothing for clearer text.
 - Sets the application's appearance to work properly across different operating systems.
@@ -132,17 +131,45 @@ Role: Entry Point
 ## How to Run the Application
 
 Option 1: JAR File
-
 Double-click the JAR file or run this command in the terminal:
-
 java -jar ExpensesTracker.jar
 
 Option 2: Visual Studio Code
-
 1. Open the project folder in VS Code.
 2. Open src/Main.java.
 3. Click the Run button.
 
 Option 3: EXE File
-
 Run the EXE file sent in the group chat (GC).
+
+## Definitions Of Terms
+- OOP (Object-Oriented Programming) - A way of programming that organizes code into objects and classes.
+- Java Swing - A Java tool used to create desktop applications with buttons, tables, forms, and windows.
+- GUI (Graphical User Interface) - The visual part of a program that users interact with.
+- Encapsulation - Keeping data private and controlling how it can be accessed or changed.
+- Abstraction - Hiding complicated processes and showing only the necessary functions.
+- Inheritance - Allowing one class to use the properties and functions of another class.
+- Polymorphism - Allowing a method or class to have different behaviors through overriding.
+- Separation of Concerns - Dividing a program into different parts, with each part handling a specific task.
+- Model Entity - A class that represents and stores information about something, such as an expense.
+- Controller - A part of the program that handles operations and processes data.
+- Business Logic - The rules and calculations that make the system work.
+- CSV (Comma-Separated Values) - A file format used to save data in rows and columns, with commas separating the values.
+- Getter - A method used to get or read a private value.
+- Setter - A method used to change a private value.
+- JFrame - A Java Swing class used to create an application window.
+- DefaultTableCellRenderer - A Java class used to change the appearance of table cells.
+- Override - Replacing an inherited method with a customized version.
+- Java Streams - A Java feature used to process and calculate data, such as getting the total expenses.
+- LocalDate - A Java class used to store dates without time.
+- File I/O (Input/Output) - Reading data from and saving data to files.
+- Data Persistence - Keeping saved data even after closing the application.
+- JAR (Java Archive) - A file that packages Java program files so they can be run or shared.
+- Bytecode (.class) - The compiled form of Java source code that the Java Virtual Machine can run.
+- JVM (Java Virtual Machine) - The software that runs Java programs.
+- EDT (Event Dispatch Thread) - The thread responsible for running Swing GUI tasks.
+- SwingUtilities.invokeLater() - A method used to safely start GUI tasks on the EDT.
+- Look and Feel - Controls how the application's buttons, windows, and other components look.
+- Font Anti-Aliasing - A setting that makes text look smoother and less pixelated.
+- Modal Dialog - A pop-up window that requires the user to respond before returning to the main window.
+- KPI (Key Performance Indicator) - An important number used to monitor performance. In this system, it includes the allocated budget, total expenses, and remaining balance.
