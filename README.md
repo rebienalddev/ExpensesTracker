@@ -1,36 +1,37 @@
 # Personal Expense Tracker
 
-A desktop financial management system built with Java Swing adhering to Object-Oriented Programming (OOP) principles. It allows users to record daily expenses, categorize transactions, track monthly budgets, and analyze spending through a graphical interface.
+A desktop financial management system made using Java Swing and Object-Oriented Programming (OOP). It allows users to record daily expenses, group transactions by category, manage monthly budgets, and check their spending through a graphical interface.
 
 ---
 
 ## Direct File Links and OOP Concepts
 
-1. Encapsulation:
+1. Encapsulation
+
 src/model/Expense.java
-- All properties (id, title, category, amount, date, notes) are marked private.
-- Public getters and setters safeguard internal state and enforce validation.
+- All data (id, title, category, amount, date, notes) are set to private.
+- Public getters and setters allow safe access and changes to the data.
 
-2. Abstraction & Single Responsibility:
+2. Abstraction and Single Responsibility
+
 src/model/ExpenseManager.java
-- Business calculations, transaction updates, and CSV storage are abstracted from the UI.
-- Returns defensive list copies to protect internal data collections.
+- Handles expense calculations, record updates, and CSV file storage separately from the GUI.
+- Returns copied lists to protect the original stored data.
 
-3. Inheritance:
+3. Inheritance
+
 src/ui/MainFrame.java
-- MainFrame extends JFrame to inherit window behaviors, lifecycle methods, and event processing.
+- MainFrame extends JFrame to use its built-in window functions and features.
 
-4. Composition:
+4. Polymorphism
+
 src/ui/MainFrame.java
-- Holds a private ExpenseManager instance (Has-A relationship) to handle all backend operations.
+- Overrides DefaultTableCellRenderer to change text alignment, table appearance, and row colors.
 
-5. Polymorphism:
-src/ui/MainFrame.java
-- Overrides DefaultTableCellRenderer to dynamically customize text alignment, styling, and row backgrounds.
+5. Application Entry Point
 
-6. Application Entry Point:
 src/Main.java
-- Sets global subpixel font anti-aliasing and launches MainFrame safely on Swing Event Dispatch Thread (EDT).
+- Sets font smoothing settings and safely starts MainFrame using the Swing Event Dispatch Thread (EDT).
 
 ---
 
@@ -38,86 +39,110 @@ src/Main.java
 
 Expenses/
 ├── src/
-│   ├── Main.java               # Application bootstrap and runtime configuration
+│   ├── Main.java               # Starts the application and sets its settings
 │   ├── model/
-│   │   ├── Expense.java        # Encapsulated data entity representing a single expense record
-│   │   └── ExpenseManager.java # Data controller handling business logic and persistence
+│   │   ├── Expense.java        # Stores information about one expense
+│   │   └── ExpenseManager.java # Handles expense operations and file storage
 │   └── ui/
-│       └── MainFrame.java      # Main graphical interface and Swing view components
-├── bin/                        # Compiled bytecode (.class files)
-├── ExpensesTracker.jar         # Standalone executable JAR package
-└── README.md                   # System documentation and codebase breakdown
+│       └── MainFrame.java      # Contains the graphical interface
+├── bin/                        # Contains compiled Java files (.class)
+├── ExpensesTracker.jar         # Application file that can run independently
+└── README.md                   # Project guide and file explanations
 
 ---
 
 ## File Breakdown and Architecture
 
 ### 1. src/model/Expense.java
+
 Role: Model Entity  
-OOP Principle: Encapsulation  
-- Represents an individual financial expense item.
-- Encapsulates private fields:
-  - id (int): Unique record identifier.
-  - title (String): Description or item name.
-  - category (String): Classification (Food & Dining, Transportation, Utilities, etc.).
+OOP Principle: Encapsulation
+
+- Represents one expense record.
+- Contains private data:
+  - id (int): Unique ID for each record.
+  - title (String): Expense name or description.
+  - category (String): Expense group (Food & Dining, Transportation, Utilities, etc.).
   - amount (double): Cost in Philippine Pesos (PHP).
-  - date (LocalDate): Transaction date.
-  - notes (String): Optional context or remarks.
-- Provides public getters and setters to protect internal state while allowing controlled data modification.
+  - date (LocalDate): Date of the transaction.
+  - notes (String): Optional comments or details.
+- Uses public getters and setters to safely access and change data.
 
 ---
 
 ### 2. src/model/ExpenseManager.java
+
 Role: Controller / Business Logic  
-OOP Principle: Abstraction & Separation of Concerns  
-- Centralizes all business rules, mathematical computations, and persistence operations.
-- Decouples file I/O operations from the UI so changes in storage do not break the interface.
-- Core functions:
-  - addExpense(...): Creates a new Expense instance and triggers automated file save.
-  - updateExpense(...): Searches by ID, modifies record fields, and saves updates.
-  - deleteExpense(...): Removes an expense matching the specified ID.
-  - getTotalExpenses(): Calculates total expenditure using Java streams.
-  - getRemainingBudget(): Computes remaining balance relative to the user-defined budget.
-  - loadData() & saveData(): Handles local disk storage (~/.expenses_data/expenses.csv) ensuring data persists across restarts.
+OOP Principle: Abstraction and Separation of Concerns
+
+- Handles expense rules, calculations, record updates, and file storage.
+- Keeps file operations separate from the GUI so changes to file storage will not affect the interface.
+- Main functions:
+  - addExpense(...): Creates a new expense record and automatically saves it.
+  - updateExpense(...): Finds a record using its ID, changes its information, and saves the update.
+  - deleteExpense(...): Removes an expense using its ID.
+  - getTotalExpenses(): Calculates the total amount spent using Java streams.
+  - getRemainingBudget(): Calculates how much money is left from the budget.
+  - loadData() and saveData(): Load and save expense records to a local CSV file (~/.expenses_data/expenses.csv).
+
+The saved data remains available even after closing and reopening the application.
 
 ---
 
 ### 3. src/ui/MainFrame.java
+
 Role: Presentation Layer (GUI)  
-OOP Principles: Inheritance, Composition, Polymorphism  
-- Inheritance: Extends javax.swing.JFrame to create and customize the desktop window.
-- Composition: Holds an instance of ExpenseManager to coordinate user actions with data state.
-- Polymorphism: Overrides DefaultTableCellRenderer to customize table cell typography, right-align monetary values, and alternate row backgrounds.
-- Divided into three functional sections:
-  1. Dashboard & Overview: KPI summary cards (Allocated Budget, Total Expenses, Remaining Balance) and an interactive budget utilization progress bar.
-  2. Expenses Entry Form: Form inputs with positive number and date validation; contains only Add Expense and Clear Form buttons.
-  3. Expense Records & History: Searchable and filterable data table paired with Update Record (via a modal dialog) and Delete Record buttons.
+OOP Principles: Inheritance, Polymorphism
+
+- Inheritance: Extends javax.swing.JFrame to create the application window.
+- Polymorphism: Overrides DefaultTableCellRenderer to change text appearance, align money values to the right, and apply different row colors.
+
+The GUI has three main sections:
+
+1. Dashboard and Overview
+   - Allocated Budget
+   - Total Expenses
+   - Remaining Balance
+   - Budget Progress Bar
+
+2. Expense Entry Form
+   - Allows users to enter expense details.
+   - Checks if the amount is positive and the date is valid.
+   - Contains Add Expense and Clear Form buttons.
+
+3. Expense Records and History
+   - Displays saved expenses in a table.
+   - Allows users to search and filter records.
+   - Contains Update Record and Delete Record buttons.
+   - Uses a pop-up dialog box when updating a record.
 
 ---
 
 ### 4. src/Main.java
-Role: Entry Point  
-- Initializes the Java virtual machine environment.
-- Sets global subpixel font anti-aliasing properties (awt.useSystemAAFontSettings and swing.aatext).
-- Enforces cross-platform look-and-feel to prevent OS dark-mode conflicts.
-- Safely initializes MainFrame on the Swing Event Dispatch Thread (EDT) via SwingUtilities.invokeLater.
+
+Role: Entry Point
+
+- Starts the Java application.
+- Sets font smoothing for clearer text.
+- Sets the application's appearance to work properly across different operating systems.
+- Uses SwingUtilities.invokeLater() to safely start MainFrame through the Swing Event Dispatch Thread (EDT).
 
 ---
 
 ## How to Run the Application
 
-### Option 1: Standalone Executable JAR (Recommended)
-Open a terminal and run:
+Option 1: JAR File
+
+Double-click the JAR file or run this command in the terminal:
+
 java -jar ExpensesTracker.jar
 
-### Option 2: Run via Compiled Classes
-java -cp bin Main
+Option 2: Visual Studio Code
 
-### Option 3: Compile and Run from Source
-javac -d bin -sourcepath src src/model/*.java src/ui/*.java src/Main.java
-java -cp bin Main
-
-### Option 4: In Visual Studio Code
 1. Open the project folder in VS Code.
 2. Open src/Main.java.
-3. Press F5 or click the Run button at the top right.
+3. Click the Run button.
+
+Option 3: EXE File
+
+Run the EXE file sent in the group chat (GC).
